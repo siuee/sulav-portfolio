@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { profile, seasons } from '../data/portfolio';
+import { education, experience, profile, seasons } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
 
 export default function About() {
@@ -82,6 +82,37 @@ export default function About() {
               ))}
             </div>
           </div>
+        </div>
+      </div>
+
+      <div className="gutter mt-14">
+        <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">Places on the record</p>
+        <div className="rail flex snap-x gap-3 overflow-x-auto pb-2">
+          {[
+            ...(experience[0].image
+              ? [{ title: experience[0].company, meta: `${experience[0].role} · ${experience[0].place}`, image: experience[0].image, logo: experience[0].logo }]
+              : []),
+            ...education.map((school) => ({
+              title: school.school,
+              meta: `${school.place}`,
+              image: school.image,
+              logo: 'logo' in school ? school.logo : undefined,
+            })),
+          ].map((place) => (
+              <article key={place.title} className="relative aspect-video w-[72vw] shrink-0 snap-start overflow-hidden rounded-xl bg-[#141414] ring-1 ring-white/10 sm:w-[280px]">
+                <img
+                  src={place.image}
+                  alt=""
+                  className={`h-full w-full ${place.image.endsWith('.svg') ? 'object-contain p-8' : 'object-cover brightness-[0.8] contrast-[1.08]'}`}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/35 to-transparent" />
+                {place.logo && <img src={place.logo} alt="" className="absolute right-3 top-3 h-10 w-10 rounded-md bg-black/50 object-contain p-1" />}
+                <div className="absolute inset-x-0 bottom-0 p-4">
+                  <p className="font-display text-2xl leading-none tracking-wide text-bone">{place.title}</p>
+                  <p className="mt-1 line-clamp-2 text-[11px] text-mist">{place.meta}</p>
+                </div>
+              </article>
+          ))}
         </div>
       </div>
     </>

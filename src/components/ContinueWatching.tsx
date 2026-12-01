@@ -5,10 +5,7 @@ import { useWatchProgress } from '../hooks/sectionProgress';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { useFinePointer } from '../hooks/useMedia';
 import { EASE, RevealText } from './fx';
-import { PosterBackdrop } from './Poster';
 import { RailButtons } from './Rail';
-
-const GLYPHS: Record<SectionId, string> = { about: 'S', journey: 'S01', originals: '3', picks: '10', skills: '{ }', moments: '★', story: 'CV' };
 
 export default function ContinueWatching({ order }: { order: SectionId[] }) {
   const progress = useWatchProgress();
@@ -48,9 +45,12 @@ export default function ContinueWatching({ order }: { order: SectionId[] }) {
               >
                 <div className="relative h-full w-full overflow-hidden rounded-lg ring-1 ring-white/10 transition duration-500 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,61,90,0.6)]">
                   <motion.div className="absolute inset-0" animate={{ scale: hovered === i ? 1.12 : 1 }} transition={{ duration: 0.8, ease: EASE }}>
-                    <PosterBackdrop palette={meta.palette}>
-                      <span className="absolute -right-2 -top-6 font-display text-[8rem] leading-none text-white/[0.07] sm:text-[9rem]">{GLYPHS[id]}</span>
-                    </PosterBackdrop>
+                    <img
+                      src={meta.image}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover brightness-[0.8] contrast-[1.08]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent" />
                   </motion.div>
                   <div className="absolute inset-0 flex flex-col justify-end p-4">
                     <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2">Episode {String(i + 1).padStart(2, '0')}</span>

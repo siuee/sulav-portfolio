@@ -25,7 +25,6 @@ export const profile = {
     'A graphic designer and illustrator based in Irving, Texas. Since 2017 I have designed for studios, brands, a university, and freelance clients — mobile game art, event campaigns, social series, and identity. Branding is the through-line.',
   location: 'Irving, Texas',
   email: 'gsulav2041@gmail.com',
-  phone: '+1 (945) 244-2760',
   links: {
     linkedin: 'https://www.linkedin.com/in/sulav-ghimire-80a90b1a7/',
   },
@@ -56,30 +55,36 @@ export const education = [
     place: 'Denton, TX',
     degree: 'Learning Technologies — Information Technology',
     period: 'August 2025 – December 2027',
+    image: '/assets/places/unt-campus.png',
+    logo: '/assets/places/unt-seal.png',
   },
   {
     school: 'Dallas College (North Lake College)',
     place: 'Irving, TX',
     degree: 'Associate of Applied Science — Graphic Design',
     period: 'January 2021 – May 2024',
+    image: '/assets/places/dallas-college-north-lake.jpg',
   },
   {
     school: 'Lone Star College',
     place: 'Montgomery, TX',
     degree: 'Graphic Design studies',
     period: 'January 2022 – May 2022',
+    image: '/assets/places/lone-star-logo.svg',
   },
   {
     school: 'Winona State University',
     place: 'Winona, MN',
     degree: 'Graphic Design studies',
     period: 'August 2021 – November 2024',
+    image: '/assets/places/winona-state.jpg',
   },
   {
     school: 'Liverpool International College',
     place: 'Kathmandu',
     degree: 'High school diploma',
     period: 'September 2014 – August 2016',
+    image: '/assets/places/liverpool-international-college.jpg',
   },
 ];
 
@@ -89,6 +94,8 @@ export const experience = [
     role: 'Designer',
     place: 'Dallas, TX',
     period: 'September 2024 – Present',
+    image: '/assets/places/texas-signs-signage.jpg',
+    logo: '/assets/places/texas-signs-logo.png',
     points: [
       'Full-time, on-site designer at Texas Signs Inc. in Dallas, from September 2024 to the present.',
       'LinkedIn lists online graphics, image design, and computer-aided design on this role.',
@@ -155,6 +162,7 @@ export type Project = {
   github?: string;
   palette: Palette;
   motif: 'shield' | 'flow' | 'tenants' | 'mark' | 'poster' | 'type';
+  poster: string;
 };
 
 export const projects: Project[] = [
@@ -182,6 +190,7 @@ export const projects: Project[] = [
     ],
     palette: { from: '#2a0610', via: '#7a0f24', to: '#0b0710', accent: '#ff3d5a' },
     motif: 'poster',
+    poster: '/assets/posters/mobile-game-designs.jpg',
   },
   {
     id: 'coth',
@@ -207,6 +216,7 @@ export const projects: Project[] = [
     ],
     palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
     motif: 'type',
+    poster: '/assets/posters/coth.jpg',
   },
   {
     id: 'wsu-health',
@@ -232,6 +242,7 @@ export const projects: Project[] = [
     ],
     palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
     motif: 'flow',
+    poster: '/assets/posters/wsu-health.jpg',
   },
   {
     id: 'bauhaus-dhaka',
@@ -257,6 +268,7 @@ export const projects: Project[] = [
     ],
     palette: { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' },
     motif: 'mark',
+    poster: '/assets/posters/bauhaus-dhaka.jpg',
   },
 ];
 
@@ -267,6 +279,7 @@ export type Achievement = {
   detail: string;
   laurel: string;
   link?: string;
+  image: string;
 };
 
 /** Career highlights from the resume and LinkedIn. These are not awards. */
@@ -277,6 +290,7 @@ export const achievements: Achievement[] = [
     org: 'Redtail Fox · Kathmandu',
     detail: 'Directed a team of four through 70+ mobile game designs in about five to six months.',
     laurel: 'Studio lead',
+    image: '/assets/journey/s01-e03-redtail-lead.jpg',
   },
   {
     id: 'coth',
@@ -284,6 +298,7 @@ export const achievements: Achievement[] = [
     org: 'Sroth Code · Kathmandu',
     detail: 'Character and environment work on a project the resume calls the first role-playing game in Nepal.',
     laurel: 'Game art',
+    image: '/assets/places/coth-official-banner.jpg',
   },
   {
     id: 'wsu',
@@ -291,6 +306,7 @@ export const achievements: Achievement[] = [
     org: 'Winona State University',
     detail: 'Daily and weekly social posts for WSU Health during fall 2021.',
     laurel: 'Social series',
+    image: '/assets/posters/wsu-health.jpg',
   },
   {
     id: 'texas-signs',
@@ -298,6 +314,7 @@ export const achievements: Achievement[] = [
     org: 'Dallas, Texas',
     detail: 'Designer at Texas Signs Inc. since September 2024.',
     laurel: 'Current role',
+    image: '/assets/places/texas-signs-signage.jpg',
   },
 ];
 
@@ -306,7 +323,7 @@ export type Certification = { issuer: string; name: string; link: string };
 /** The resume and LinkedIn list no certifications. Leave this empty rather than invent any. */
 export const certifications: Certification[] = [];
 
-export type Skill = { name: string; mono: string; note?: string };
+export type Skill = { name: string; mono: string; note?: string; icon: string };
 export type SkillCategory = { id: string; title: string; subtitle: string; skills: Skill[] };
 
 export const skillCategories: SkillCategory[] = [
@@ -315,12 +332,12 @@ export const skillCategories: SkillCategory[] = [
     title: 'Adobe',
     subtitle: 'The daily tools',
     skills: [
-      { name: 'Photoshop', mono: 'Ps', note: 'Core' },
-      { name: 'Illustrator', mono: 'Ai', note: 'Core' },
-      { name: 'InDesign', mono: 'Id' },
-      { name: 'Premiere Pro', mono: 'Pr' },
-      { name: 'Lightroom', mono: 'Lr' },
-      { name: 'Adobe XD', mono: 'Xd' },
+      { name: 'Photoshop', mono: 'Ps', note: 'Core', icon: '/assets/icons/photoshop.png' },
+      { name: 'Illustrator', mono: 'Ai', note: 'Core', icon: '/assets/icons/illustrator.png' },
+      { name: 'InDesign', mono: 'Id', icon: '/assets/icons/indesign.png' },
+      { name: 'Premiere Pro', mono: 'Pr', icon: '/assets/icons/premiere-pro.png' },
+      { name: 'Lightroom', mono: 'Lr', icon: '/assets/icons/lightroom.png' },
+      { name: 'Adobe XD', mono: 'Xd', icon: '/assets/icons/adobe-xd.png' },
     ],
   },
   {
@@ -328,11 +345,11 @@ export const skillCategories: SkillCategory[] = [
     title: 'Craft',
     subtitle: 'How the work is built',
     skills: [
-      { name: 'Graphic Design', mono: 'Gd', note: 'Primary' },
-      { name: 'Illustration', mono: 'Il' },
-      { name: 'Branding', mono: 'Br' },
-      { name: 'Typography', mono: 'Ty' },
-      { name: 'Layout', mono: 'Ly' },
+      { name: 'Graphic Design', mono: 'Gd', note: 'Primary', icon: '/assets/icons/graphic-design.svg' },
+      { name: 'Illustration', mono: 'Il', icon: '/assets/icons/illustration.svg' },
+      { name: 'Branding', mono: 'Br', icon: '/assets/icons/branding.svg' },
+      { name: 'Typography', mono: 'Ty', icon: '/assets/icons/typography.svg' },
+      { name: 'Layout', mono: 'Ly', icon: '/assets/icons/layout.svg' },
     ],
   },
   {
@@ -340,13 +357,13 @@ export const skillCategories: SkillCategory[] = [
     title: 'Digital',
     subtitle: 'Screens, motion, and feeds',
     skills: [
-      { name: 'Figma', mono: 'Fg' },
-      { name: 'Video Editing', mono: 'Ve' },
-      { name: 'Social Media', mono: 'Sm' },
-      { name: 'Online Graphics', mono: 'Og' },
-      { name: 'Image Design', mono: 'Im' },
-      { name: 'Logo Design', mono: 'Lg' },
-      { name: 'CAD', mono: 'Cd' },
+      { name: 'Figma', mono: 'Fg', icon: '/assets/icons/figma.png' },
+      { name: 'Video Editing', mono: 'Ve', icon: '/assets/icons/video-editing.svg' },
+      { name: 'Social Media', mono: 'Sm', icon: '/assets/icons/social-media.svg' },
+      { name: 'Online Graphics', mono: 'Og', icon: '/assets/icons/online-graphics.svg' },
+      { name: 'Image Design', mono: 'Im', icon: '/assets/icons/image-design.svg' },
+      { name: 'Logo Design', mono: 'Lg', icon: '/assets/icons/logo-design.svg' },
+      { name: 'CAD', mono: 'Cd', icon: '/assets/icons/autocad.svg' },
     ],
   },
 ];
@@ -380,6 +397,8 @@ export type Episode = {
   tags: string[];
   runtime: string;
   palette: Palette;
+  image: string;
+  badge?: string;
 };
 
 export type Season = {
@@ -410,6 +429,7 @@ export const seasons: Season[] = [
         tags: ['Photoshop', 'Illustrator', 'Character'],
         runtime: 'Oct 2017 – Aug 2018',
         palette: amber,
+        image: '/assets/journey/s01-e01-visual-artist.jpg',
       },
       {
         code: 'S01 E02',
@@ -418,6 +438,7 @@ export const seasons: Season[] = [
         tags: ['Game art', 'COTH', 'Posters'],
         runtime: 'Aug 2018 – Oct 2019',
         palette: violet,
+        image: '/assets/places/coth-official-banner.jpg',
       },
       {
         code: 'S01 E03',
@@ -426,6 +447,7 @@ export const seasons: Season[] = [
         tags: ['70+ designs', 'Figma', 'Art direction'],
         runtime: 'Aug 2018 – Jan 2020',
         palette: crimson,
+        image: '/assets/journey/s01-e03-redtail-lead.jpg',
       },
     ],
   },
@@ -442,6 +464,7 @@ export const seasons: Season[] = [
         tags: ['WSU Health', 'InDesign', 'Social'],
         runtime: 'Aug 2021 – Nov 2024',
         palette: ocean,
+        image: '/assets/places/winona-state.jpg',
       },
       {
         code: 'S02 E02',
@@ -450,6 +473,8 @@ export const seasons: Season[] = [
         tags: ['Graphic Design', 'Texas'],
         runtime: 'Jan 2022 – May 2022',
         palette: jade,
+        image: '/assets/journey/s02-e02-the-move.jpg',
+        badge: '/assets/places/lone-star-logo.svg',
       },
       {
         code: 'S02 E03',
@@ -458,6 +483,7 @@ export const seasons: Season[] = [
         tags: ['AAS', 'Graphic Design', 'Irving'],
         runtime: 'Jan 2021 – May 2024',
         palette: amber,
+        image: '/assets/places/dallas-college-north-lake.jpg',
       },
     ],
   },
@@ -474,6 +500,8 @@ export const seasons: Season[] = [
         tags: ['Designer', 'Dallas', 'Current'],
         runtime: 'Sep 2024 – Present',
         palette: crimson,
+        image: '/assets/places/texas-signs-signage.jpg',
+        badge: '/assets/places/texas-signs-logo.png',
       },
       {
         code: 'S03 E02',
@@ -482,6 +510,8 @@ export const seasons: Season[] = [
         tags: ['UNT', 'Learning Technologies'],
         runtime: 'Aug 2025 – Dec 2027',
         palette: ocean,
+        image: '/assets/places/unt-campus.png',
+        badge: '/assets/places/unt-seal.png',
       },
       {
         code: 'S03 E03',
@@ -490,6 +520,7 @@ export const seasons: Season[] = [
         tags: ['Bauhaus', 'Dhaka', 'Identity'],
         runtime: '2020',
         palette: violet,
+        image: '/assets/journey/s03-e03-point-of-view.jpg',
       },
     ],
   },
@@ -506,24 +537,25 @@ export const seasons: Season[] = [
         tags: ['Branding', 'Identity', 'Illustration'],
         runtime: 'In production',
         palette: amber,
+        image: '/assets/journey/s04-e01-identity-next.jpg',
       },
     ],
   },
 ];
 
-export type TopPick = { label: string; title: string; detail: string; palette: Palette };
+export type TopPick = { label: string; title: string; detail: string; palette: Palette; image: string };
 
 export const topPicks: TopPick[] = [
-  { label: 'Current role', title: 'Texas Signs', detail: 'Designer in Dallas · since Sep 2024', palette: crimson },
-  { label: 'The big production', title: '70+ game designs', detail: 'Led four designers at Redtail Fox', palette: amber },
-  { label: 'Game art', title: 'COTH', detail: 'Character and environment · Sroth Code', palette: violet },
-  { label: 'Daily tools', title: 'Photoshop & Illustrator', detail: 'With InDesign, Premiere, Lightroom, XD', palette: ocean },
-  { label: 'The focus', title: 'Branding', detail: 'Identity, alongside graphic design', palette: jade },
-  { label: 'Campus series', title: 'WSU Health', detail: 'Daily and weekly social posts · fall 2021', palette: ocean },
-  { label: 'The degree', title: 'AAS Graphic Design', detail: 'Dallas College · Jan 2021 – May 2024', palette: amber },
-  { label: 'Now studying', title: 'North Texas', detail: 'Learning Technologies · Aug 2025–Dec 2027', palette: violet },
-  { label: 'Interface tools', title: 'Figma & XD', detail: 'Learned on the job at Redtail Fox', palette: jade },
-  { label: 'Personal study', title: 'Bauhaus × Dhaka', detail: 'Geometry meets a Nepali textile', palette: crimson },
+  { label: 'Current role', title: 'Texas Signs', detail: 'Designer in Dallas · since Sep 2024', palette: crimson, image: '/assets/places/texas-signs-signage.jpg' },
+  { label: 'The big production', title: '70+ game designs', detail: 'Led four designers at Redtail Fox', palette: amber, image: '/assets/posters/mobile-game-designs.jpg' },
+  { label: 'Game art', title: 'COTH', detail: 'Character and environment · Sroth Code', palette: violet, image: '/assets/posters/coth.jpg' },
+  { label: 'Daily tools', title: 'Photoshop & Illustrator', detail: 'With InDesign, Premiere, Lightroom, XD', palette: ocean, image: '/assets/picks/pick-adobe-suite.jpg' },
+  { label: 'The focus', title: 'Branding', detail: 'Identity, alongside graphic design', palette: jade, image: '/assets/picks/pick-branding.jpg' },
+  { label: 'Campus series', title: 'WSU Health', detail: 'Daily and weekly social posts · fall 2021', palette: ocean, image: '/assets/posters/wsu-health.jpg' },
+  { label: 'The degree', title: 'AAS Graphic Design', detail: 'Dallas College · Jan 2021 – May 2024', palette: amber, image: '/assets/places/dallas-college-north-lake.jpg' },
+  { label: 'Now studying', title: 'North Texas', detail: 'Learning Technologies · Aug 2025–Dec 2027', palette: violet, image: '/assets/places/unt-campus.png' },
+  { label: 'Interface tools', title: 'Figma & XD', detail: 'Learned on the job at Redtail Fox', palette: jade, image: '/assets/picks/pick-ui-ux.jpg' },
+  { label: 'Personal study', title: 'Bauhaus × Dhaka', detail: 'Geometry meets a Nepali textile', palette: crimson, image: '/assets/posters/bauhaus-dhaka.jpg' },
 ];
 
 /** Slides for the "▶ Play Intro" cinematic sequence. */
@@ -581,6 +613,7 @@ export const viewerProfiles: {
   name: string;
   blurb: string;
   color: string;
+  avatar: string;
   order: SectionId[];
 }[] = [
   {
@@ -588,6 +621,7 @@ export const viewerProfiles: {
     name: 'Sulav',
     blurb: 'The full series, in order',
     color: '#e5132b',
+    avatar: '/assets/portrait-720.webp',
     order: ['about', 'journey', 'originals', 'picks', 'skills', 'moments', 'story'],
   },
   {
@@ -595,6 +629,7 @@ export const viewerProfiles: {
     name: 'Recruiter',
     blurb: 'Resume, highlights, and skills first',
     color: '#4cc9ff',
+    avatar: '/assets/avatars/recruiter.jpg',
     order: ['story', 'moments', 'skills', 'originals', 'about', 'journey', 'picks'],
   },
   {
@@ -602,6 +637,7 @@ export const viewerProfiles: {
     name: 'Studio',
     blurb: 'The work and the tools first',
     color: '#46e3a8',
+    avatar: '/assets/avatars/studio.jpg',
     order: ['originals', 'skills', 'journey', 'moments', 'about', 'picks', 'story'],
   },
   {
@@ -609,16 +645,17 @@ export const viewerProfiles: {
     name: 'Creative',
     blurb: 'The story arc and highlights first',
     color: '#ffb547',
+    avatar: '/assets/avatars/creative.jpg',
     order: ['journey', 'picks', 'originals', 'moments', 'about', 'skills', 'story'],
   },
 ];
 
-export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
-  about: { nav: 'About', card: 'About Me', meta: 'The Pilot • Education & work', palette: violet },
-  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
-  originals: { nav: 'Originals', card: 'My Work', meta: `${projects.length} Originals`, palette: crimson },
-  picks: { nav: 'Top Picks', card: 'Top Picks', meta: 'Top 10 from the record', palette: jade },
-  skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
+export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette; image: string }> = {
+  about: { nav: 'About', card: 'About Me', meta: 'The Pilot • Education & work', palette: violet, image: '/assets/sections/continue-about.jpg' },
+  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber, image: '/assets/sections/continue-journey.jpg' },
+  originals: { nav: 'Originals', card: 'My Work', meta: `${projects.length} Originals`, palette: crimson, image: '/assets/sections/continue-originals.jpg' },
+  picks: { nav: 'Top Picks', card: 'Top Picks', meta: 'Top 10 from the record', palette: jade, image: '/assets/sections/continue-picks.jpg' },
+  skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean, image: '/assets/sections/continue-skills.jpg' },
   moments: {
     nav: 'Moments',
     card: 'Highlights',
@@ -626,6 +663,7 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
       ? `${achievements.length} Moments • ${certifications.length} Certifications`
       : `${achievements.length} Highlights`,
     palette: crimson,
+    image: '/assets/sections/continue-moments.jpg',
   },
-  story: { nav: 'Resume', card: 'The Full Story', meta: 'Resume • View & download', palette: violet },
+  story: { nav: 'Resume', card: 'The Full Story', meta: 'Resume • View & download', palette: violet, image: '/assets/sections/continue-resume.jpg' },
 };

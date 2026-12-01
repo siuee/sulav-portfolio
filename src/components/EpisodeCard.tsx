@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import type { Episode } from '../data/portfolio';
 import { EASE, Tilt } from './fx';
-import { PosterBackdrop } from './Poster';
 
 export default function EpisodeCard({ episode, index }: { episode: Episode; index: number }) {
   const [season, ep] = episode.code.split(' ');
@@ -16,9 +15,11 @@ export default function EpisodeCard({ episode, index }: { episode: Episode; inde
         <div className="flex h-full flex-col overflow-hidden rounded-xl bg-ink-2 ring-1 ring-white/10 transition duration-500 group-hover:ring-crimson-2/60">
           <div className="relative aspect-video overflow-hidden">
             <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-cine)] group-hover:scale-110">
-              <PosterBackdrop palette={episode.palette}>
-                <span className="absolute -bottom-6 right-2 font-display text-[7.5rem] leading-none text-white/[0.09]">{ep}</span>
-              </PosterBackdrop>
+              <img src={episode.image} alt="" className="h-full w-full object-cover brightness-[0.8] contrast-[1.08]" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/30 to-transparent" />
+              {episode.badge && (
+                <img src={episode.badge} alt="" className="absolute right-3 top-3 h-10 w-10 rounded-md bg-black/50 object-contain p-1 backdrop-blur" />
+              )}
             </div>
             <div className="absolute left-4 top-4 flex items-center gap-2">
               <span className="rounded bg-black/50 px-2 py-0.5 text-[10px] font-bold tracking-[0.2em] text-bone backdrop-blur">{season}</span>

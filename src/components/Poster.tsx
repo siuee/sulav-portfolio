@@ -29,6 +29,14 @@ export function PosterBackdrop({ palette, children, className = '' }: { palette:
 
 /** Motif illustrations for each Original, built from the project's own architecture. */
 export function ProjectArt({ project, className = '' }: { project: Project; className?: string }) {
+  if (project.poster) {
+    return (
+      <div className={`absolute inset-0 overflow-hidden bg-[#141414] ${className}`}>
+        <img src={project.poster} alt="" className="h-full w-full object-cover brightness-[0.82] contrast-[1.06]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/25 to-black/20" />
+      </div>
+    );
+  }
   const a = project.palette.accent;
   return (
     <PosterBackdrop palette={project.palette} className={className}>
