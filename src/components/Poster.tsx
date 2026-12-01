@@ -88,6 +88,27 @@ export function ProjectArt({ project, className = '' }: { project: Project; clas
             <path d="M188 228 h190" strokeWidth="1" strokeOpacity="0.2" />
           </g>
         )}
+        {project.motif === 'mark' && (
+          <g fill="none" stroke={a} transform="translate(200 40)">
+            <circle cx="90" cy="90" r="72" strokeWidth="2" />
+            <circle cx="90" cy="90" r="36" strokeWidth="1.4" strokeOpacity="0.65" />
+            <path d="M90 18 V162 M18 90 H162" strokeWidth="1.2" strokeOpacity="0.4" />
+            <rect x="54" y="54" width="72" height="72" strokeWidth="2" />
+          </g>
+        )}
+        {project.motif === 'poster' && (
+          <g fill="none" stroke={a}>
+            <rect x="196" y="40" width="118" height="170" rx="4" strokeWidth="2" />
+            <rect x="228" y="64" width="118" height="170" rx="4" strokeWidth="1.5" strokeOpacity="0.55" />
+            <path d="M214 78 h84 M214 96 h52 M214 156 h84 M214 174 h40" strokeWidth="3" strokeLinecap="round" strokeOpacity="0.75" />
+          </g>
+        )}
+        {project.motif === 'type' && (
+          <g fill={a}>
+            <text x="200" y="168" fontFamily="Georgia, serif" fontSize="92" fillOpacity="0.92">Aa</text>
+            <text x="206" y="196" fontFamily="sans-serif" fontSize="13" letterSpacing="5" fillOpacity="0.7">CHARACTER</text>
+          </g>
+        )}
       </svg>
     </PosterBackdrop>
   );

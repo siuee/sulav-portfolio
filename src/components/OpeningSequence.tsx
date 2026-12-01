@@ -2,19 +2,21 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
 import { useReducedMotionPref } from '../hooks/useMedia';
+import { playIntroSting } from '../lib/introSting';
 import { EASE, Magnetic } from './fx';
 
 /**
  * The signature moment:
- * black → studio card → SUSHMITA → THE SERIES → portrait reveal → role → ▶ PLAY
+ * black → mark draws itself → studio card → name → THE SERIES → portrait reveal → role → ▶ PLAY
+ * The mark draw is timed to the original intro sting.
  */
 const TIMELINE = [
-  { at: 300, beat: 1 }, // studio card
-  { at: 1900, beat: 2 }, // name
-  { at: 2700, beat: 3 }, // THE SERIES
-  { at: 3400, beat: 4 }, // portrait
-  { at: 4300, beat: 5 }, // role
-  { at: 5000, beat: 6 }, // play button
+  { at: 1200, beat: 1 }, // studio card, after the mark
+  { at: 2700, beat: 2 }, // name
+  { at: 3500, beat: 3 }, // THE SERIES
+  { at: 4200, beat: 4 }, // portrait
+  { at: 5100, beat: 5 }, // role
+  { at: 5800, beat: 6 }, // play button
 ];
 
 export default function OpeningSequence({ onDone }: { onDone: () => void }) {
@@ -23,6 +25,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     if (reduced) return;
+    playIntroSting();
     const timers = TIMELINE.map(({ at, beat }) => window.setTimeout(() => setBeat(beat), at));
     return () => timers.forEach(clearTimeout);
   }, [reduced]);
@@ -42,6 +45,9 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
       transition={{ duration: 0.9, ease: EASE }}
       role="dialog"
       aria-label="Opening titles"
+      onPointerDown={() => {
+        if (!reduced && beat < 2) playIntroSting();
+      }}
     >
       {/* letterbox bars */}
       <motion.div className="absolute inset-x-0 top-0 z-30 h-[7vh] bg-black" initial={{ y: 0 }} animate={{ y: beat >= 6 ? '-100%' : 0 }} transition={{ duration: 1.2, ease: EASE }} />
@@ -56,6 +62,45 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
         animate={{ opacity: beat >= 2 ? [0, 0.9, 0.5, 1] : 0 }}
         transition={{ duration: 1.4 }}
       />
+
+      {/* mark draws itself, then a light streak — the loading beat */}
+      <AnimatePresence>
+        {beat === 0 && !reduced && (
+          <motion.div
+            key="mark"
+            className="absolute inset-0 z-20 flex items-center justify-center"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, scale: 1.08, filter: 'blur(8px)' }}
+            transition={{ duration: 0.45, ease: EASE }}
+          >
+            <motion.div
+              initial={{ scale: 0.86, opacity: 0 }}
+              animate={{ scale: [0.86, 1, 1.06, 1], opacity: 1 }}
+              transition={{ duration: 1.05, times: [0, 0.35, 0.55, 1], ease: EASE }}
+            >
+              <svg viewBox="0 0 24 32" className="h-28 w-auto sm:h-36" aria-hidden>
+                <motion.path
+                  d="M18 6c-1.8-1.8-4-2.6-6.5-2.6C7.6 3.4 5 5.6 5 9c0 7.6 14 4.6 14 11.6 0 3-2.8 5-6.4 5-3 0-5.4-1.2-7.2-3"
+                  fill="none"
+                  stroke="#e5132b"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.85, ease: EASE }}
+                />
+              </svg>
+            </motion.div>
+            <motion.span
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 h-[3px] w-[46vw] -translate-y-1/2 bg-gradient-to-r from-transparent via-white to-transparent"
+              initial={{ x: '-55vw', opacity: 0 }}
+              animate={{ x: '55vw', opacity: [0, 1, 1, 0] }}
+              transition={{ duration: 0.7, delay: 0.38, ease: EASE }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* studio card */}
       <AnimatePresence>
@@ -82,7 +127,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
 
       {/* portrait */}
       <motion.div
-        className="absolute inset-x-0 bottom-0 z-0 mx-auto flex h-[68vh] max-w-[900px] items-end justify-center"
+        className="absolute bottom-0 left-1/2 z-0 h-[74vh] w-[min(100%,760px)] -translate-x-1/2"
         initial={{ opacity: 0, scale: 1.12, filter: 'blur(18px) brightness(0.3)' }}
         animate={beat >= 4 ? { opacity: 1, scale: 1, filter: 'blur(0px) brightness(1)' } : {}}
         transition={{ duration: 1.6, ease: EASE }}
@@ -92,7 +137,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
           srcSet={profile.portrait.srcSet}
           sizes="(max-width: 768px) 100vw, 900px"
           alt={profile.portrait.alt}
-          className="h-full w-auto max-w-none object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_55%,transparent_98%)]"
+          className="h-full w-full object-cover object-[center_18%] [mask-image:linear-gradient(to_bottom,black_58%,transparent_98%)]"
 
         />
       </motion.div>
