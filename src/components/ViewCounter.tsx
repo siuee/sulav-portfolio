@@ -59,7 +59,7 @@ export default function ViewCounter() {
 
   return (
     <div
-      className="fixed bottom-4 left-4 z-[60] flex items-center gap-4 rounded-full border border-white/10 bg-black/60 px-4 py-2 text-xs tracking-wide text-bone backdrop-blur"
+      className="fixed bottom-4 left-4 z-[95] flex items-center gap-4 rounded-full border border-white/10 bg-black/60 px-4 py-2 text-xs tracking-wide text-bone backdrop-blur"
       data-testid="view-counter"
     >
       <span className="flex items-center gap-2" title="Total visits">
