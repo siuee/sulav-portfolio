@@ -32,7 +32,18 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
   }, []);
 
   useEffect(() => {
-    startSound();
+    const startWhenVisible = () => {
+      if (document.visibilityState === 'visible') startSound();
+    };
+
+    window.addEventListener('pageshow', startWhenVisible);
+    document.addEventListener('visibilitychange', startWhenVisible);
+    startWhenVisible();
+
+    return () => {
+      window.removeEventListener('pageshow', startWhenVisible);
+      document.removeEventListener('visibilitychange', startWhenVisible);
+    };
   }, [startSound]);
 
   useEffect(() => {
