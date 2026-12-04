@@ -32,7 +32,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' || e.key === 'Enter') onDone();
+      if (e.key === 'Escape' || (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement))) onDone();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -45,9 +45,6 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
       transition={{ duration: 0.9, ease: EASE }}
       role="dialog"
       aria-label="Opening titles"
-      onPointerDown={() => {
-        if (!reduced && beat < 2) playIntroSting();
-      }}
     >
       {/* letterbox bars */}
       <motion.div className="absolute inset-x-0 top-0 z-30 h-[7vh] bg-black" initial={{ y: 0 }} animate={{ y: beat >= 6 ? '-100%' : 0 }} transition={{ duration: 1.2, ease: EASE }} />
@@ -188,6 +185,14 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
           </Magnetic>
         </motion.div>
       </div>
+
+      <button
+        type="button"
+        onClick={playIntroSting}
+        className="absolute left-4 top-[calc(7vh+12px)] z-40 rounded-full border border-white/40 bg-black/70 px-4 py-2 font-sans text-[11px] font-semibold tracking-[0.15em] text-bone hover:border-white"
+      >
+        PLAY INTRO SOUND
+      </button>
 
       <button
         type="button"
