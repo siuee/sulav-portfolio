@@ -23,13 +23,16 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
   const reduced = useReducedMotionPref();
   const [beat, setBeat] = useState(reduced ? 6 : 0);
   const soundStarted = useRef(false);
-  const startSound = useCallback(() => {
-    if (!soundStarted.current) {
-      void playIntroSting().then((started) => {
-        if (started) soundStarted.current = true;
-      });
-    }
+  const [soundStatus, setSoundStatus] = useState<'started' | 'blocked' | 'unavailable'>();
+  const playSound = useCallback(() => {
+    void playIntroSting().then((result) => {
+      if (result === 'started') soundStarted.current = true;
+      setSoundStatus(result);
+    });
   }, []);
+  const startSound = useCallback(() => {
+    if (!soundStarted.current) playSound();
+  }, [playSound]);
 
   useEffect(() => {
     const startWhenVisible = () => {
@@ -213,12 +216,16 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
         type="button"
         onClick={(event) => {
           event.stopPropagation();
-          void playIntroSting();
+          playSound();
         }}
         className="absolute left-4 top-[calc(7vh+12px)] z-40 rounded-full border border-white/40 bg-black/70 px-4 py-2 font-sans text-[11px] font-semibold tracking-[0.15em] text-bone hover:border-white"
       >
         PLAY INTRO SOUND
       </button>
+      <p role="status" className="absolute left-4 top-[calc(7vh+54px)] z-40 max-w-[16rem] text-xs text-mist">
+        {soundStatus === 'blocked' && 'This browser requires a tap before playing sound.'}
+        {soundStatus === 'unavailable' && 'The intro sound could not start. Tap to retry.'}
+      </p>
 
       <button
         type="button"
