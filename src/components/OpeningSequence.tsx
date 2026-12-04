@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
 import { useReducedMotionPref } from '../hooks/useMedia';
@@ -22,10 +22,21 @@ const TIMELINE = [
 export default function OpeningSequence({ onDone }: { onDone: () => void }) {
   const reduced = useReducedMotionPref();
   const [beat, setBeat] = useState(reduced ? 6 : 0);
+  const soundStarted = useRef(false);
+  const startSound = useCallback(() => {
+    if (!soundStarted.current) {
+      void playIntroSting().then((started) => {
+        if (started) soundStarted.current = true;
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    startSound();
+  }, [startSound]);
 
   useEffect(() => {
     if (reduced) return;
-    playIntroSting();
     const timers = TIMELINE.map(({ at, beat }) => window.setTimeout(() => setBeat(beat), at));
     return () => timers.forEach(clearTimeout);
   }, [reduced]);
@@ -45,6 +56,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
       transition={{ duration: 0.9, ease: EASE }}
       role="dialog"
       aria-label="Opening titles"
+      onClick={startSound}
     >
       {/* letterbox bars */}
       <motion.div className="absolute inset-x-0 top-0 z-30 h-[7vh] bg-black" initial={{ y: 0 }} animate={{ y: beat >= 6 ? '-100%' : 0 }} transition={{ duration: 1.2, ease: EASE }} />
@@ -188,7 +200,10 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
 
       <button
         type="button"
-        onClick={playIntroSting}
+        onClick={(event) => {
+          event.stopPropagation();
+          void playIntroSting();
+        }}
         className="absolute left-4 top-[calc(7vh+12px)] z-40 rounded-full border border-white/40 bg-black/70 px-4 py-2 font-sans text-[11px] font-semibold tracking-[0.15em] text-bone hover:border-white"
       >
         PLAY INTRO SOUND
@@ -196,7 +211,10 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
 
       <button
         type="button"
-        onClick={onDone}
+        onClick={(event) => {
+          event.stopPropagation();
+          onDone();
+        }}
         className="absolute right-4 top-[calc(7vh+12px)] z-40 rounded-full border border-white/20 px-4 py-2 font-sans text-[11px] font-semibold tracking-[0.2em] text-mist transition hover:border-white/60 hover:text-bone"
       >
         SKIP INTRO

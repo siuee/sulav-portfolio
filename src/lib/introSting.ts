@@ -1,10 +1,13 @@
 let introAudio: HTMLAudioElement | undefined;
 
-export function playIntroSting() {
+export async function playIntroSting(): Promise<boolean> {
   if (!introAudio) introAudio = new Audio('/assets/starting-audio-loud.mp3');
-  if (!introAudio.paused && !introAudio.ended) return;
+  if (introAudio.ended) introAudio.currentTime = 0;
 
-  introAudio.currentTime = 0;
-  // If autoplay is blocked, the opening screen's sound button can retry.
-  void introAudio.play().catch(() => {});
+  try {
+    await introAudio.play();
+    return true;
+  } catch {
+    return false;
+  }
 }

@@ -48,7 +48,7 @@ export default function App() {
 
 function Series() {
   const stored = readStoredProfile();
-  const [stage, setStage] = useState<Stage>(stored ? 'home' : 'opening');
+  const [stage, setStage] = useState<Stage>('opening');
   const [profileId, setProfileId] = useState<ProfileId>(stored ?? 'sulav');
   const [playing, setPlaying] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
@@ -110,7 +110,7 @@ function Series() {
       <CustomCursor />
 
       <AnimatePresence>
-        {stage === 'opening' && <OpeningSequence key="opening" onDone={() => setStage('profiles')} />}
+        {stage === 'opening' && <OpeningSequence key="opening" onDone={() => setStage(stored ? 'home' : 'profiles')} />}
         {stage === 'profiles' && <ProfileSelector key="profiles" onPick={pickProfile} />}
       </AnimatePresence>
 
@@ -127,7 +127,7 @@ function Series() {
             ))}
             <FinalCTA
               onReplay={() => {
-                playIntroSting();
+                void playIntroSting();
                 setStage('opening');
               }}
             />
