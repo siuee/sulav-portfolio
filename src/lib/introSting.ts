@@ -1,13 +1,13 @@
-let introAudio: HTMLAudioElement | undefined;
-
 export async function playIntroSting(): Promise<boolean> {
-  if (!introAudio) introAudio = new Audio('/assets/starting-audio-loud.mp3');
+  const introAudio = document.getElementById('opening-audio');
+  if (!(introAudio instanceof HTMLAudioElement)) return false;
   if (introAudio.ended) introAudio.currentTime = 0;
 
   try {
     await introAudio.play();
     return true;
-  } catch {
+  } catch (error) {
+    console.info('Opening audio could not start:', error);
     return false;
   }
 }
