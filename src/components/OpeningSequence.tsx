@@ -168,7 +168,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
 
       {/* title */}
       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
-        <motion.h1
+        <motion.p
           className="font-display leading-[0.82] text-bone drop-shadow-[0_8px_40px_rgba(0,0,0,0.8)]"
           style={{ fontSize: 'clamp(4.6rem, 20vw, 15rem)' }}
           initial={{ opacity: 0, scale: 1.3, filter: 'blur(20px)', letterSpacing: '0.5em' }}
@@ -176,7 +176,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
           transition={{ duration: 1.3, ease: EASE }}
         >
           {profile.firstName}
-        </motion.h1>
+        </motion.p>
         <motion.p
           className="font-sans text-sm font-bold text-crimson-2 [text-shadow:0_2px_20px_rgba(0,0,0,0.9)] sm:text-lg"
           initial={{ opacity: 0, letterSpacing: '1.4em' }}

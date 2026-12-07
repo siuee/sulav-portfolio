@@ -17,7 +17,6 @@ import Skills from './components/Skills';
 import Achievements from './components/Achievements';
 import ResumeSection from './components/ResumeViewer';
 import FinalCTA from './components/FinalCTA';
-import { EASE } from './components/fx';
 import { playIntroSting } from './lib/introSting';
 
 // Overlays are only needed on demand — split them out of the first load.
@@ -48,7 +47,7 @@ export default function App() {
 
 function Series() {
   const stored = readStoredProfile();
-  const [stage, setStage] = useState<Stage>('opening');
+  const [stage, setStage] = useState<Stage>(() => window.location.hash ? 'home' : 'opening');
   const [profileId, setProfileId] = useState<ProfileId>(stored ?? 'sulav');
   const [playing, setPlaying] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
@@ -57,6 +56,10 @@ function Series() {
   const { scrollTo, lock, unlock } = useSmoothScroll();
 
   const order = viewerProfiles.find((p) => p.id === profileId)!.order;
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
 
   useEffect(() => {
     if (stage === 'home') return;
@@ -114,8 +117,7 @@ function Series() {
         {stage === 'profiles' && <ProfileSelector key="profiles" onPick={pickProfile} />}
       </AnimatePresence>
 
-      {stage === 'home' && (
-        <motion.div initial={{ opacity: 0, scale: 1.03, filter: 'blur(10px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} transition={{ duration: 1, ease: EASE }}>
+        <div>
           <Navbar order={order} profileId={profileId} onSwitch={pickProfile} />
           <main>
             <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} profileId={profileId} />
@@ -132,8 +134,7 @@ function Series() {
               }}
             />
           </main>
-        </motion.div>
-      )}
+        </div>
 
       <Suspense fallback={null}>
         <AnimatePresence>{playing && <PlayIntro key="intro" onClose={closeIntro} />}</AnimatePresence>

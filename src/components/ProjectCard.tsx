@@ -14,17 +14,6 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
     >
       <Tilt max={5} className="group rounded-2xl">
         <div
-          role="button"
-          tabIndex={0}
-          data-cursor="view"
-          onClick={onOpen}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              onOpen();
-            }
-          }}
-          aria-label={`Open ${project.title}`}
           className="focus-ring relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] group-hover:ring-white/25 sm:aspect-[16/12] lg:aspect-auto lg:h-[66vh]"
         >
           <motion.div layoutId={`art-${project.id}`} className="absolute inset-0 overflow-hidden rounded-2xl">
@@ -53,7 +42,8 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
               ))}
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <span className="flex min-h-11 items-center gap-2 rounded-md bg-bone px-5 text-sm font-bold text-ink transition group-hover:bg-white">▶ View Project</span>
+              <a href={`/work/${project.id}`} aria-label={`Read the ${project.title} case study`} className="flex min-h-11 items-center rounded-md bg-bone px-4 text-sm font-bold text-ink transition hover:bg-white">Case Study</a>
+              <button type="button" onClick={onOpen} aria-label={`Preview ${project.title}`} className="flex min-h-11 items-center rounded-md border border-white/40 px-4 text-sm font-semibold text-bone">Preview</button>
               {project.github && (
                 <a
                   href={project.github}

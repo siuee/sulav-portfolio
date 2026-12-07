@@ -163,6 +163,7 @@ export type Project = {
   palette: Palette;
   motif: 'shield' | 'flow' | 'tenants' | 'mark' | 'poster' | 'type';
   poster: string;
+  posterAlt: string;
 };
 
 export const projects: Project[] = [
@@ -191,6 +192,7 @@ export const projects: Project[] = [
     palette: { from: '#2a0610', via: '#7a0f24', to: '#0b0710', accent: '#ff3d5a' },
     motif: 'poster',
     poster: '/assets/posters/mobile-game-designs.jpg',
+    posterAlt: 'A neon isometric collage of mobile game worlds and characters',
   },
   {
     id: 'coth',
@@ -217,6 +219,7 @@ export const projects: Project[] = [
     palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
     motif: 'type',
     poster: '/assets/posters/coth.jpg',
+    posterAlt: 'A lone figure looking over a mountain valley at dusk',
   },
   {
     id: 'wsu-health',
@@ -243,6 +246,7 @@ export const projects: Project[] = [
     palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
     motif: 'flow',
     poster: '/assets/posters/wsu-health.jpg',
+    posterAlt: 'Purple social cards with wellness and health symbols',
   },
   {
     id: 'bauhaus-dhaka',
@@ -269,6 +273,7 @@ export const projects: Project[] = [
     palette: { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' },
     motif: 'mark',
     poster: '/assets/posters/bauhaus-dhaka.jpg',
+    posterAlt: 'Red, blue, and gold geometric forms filled with Dhaka textile patterns',
   },
 ];
 

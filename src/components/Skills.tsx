@@ -87,7 +87,7 @@ function SkillCard({ skill, hue }: { skill: Skill; hue: string }) {
         transition={{ duration: 0.5 }}
         aria-hidden
       >
-        <img src={skill.icon} alt="" className="h-9 w-9 object-contain" />
+        <img loading="lazy" decoding="async" src={skill.icon} alt="" className="h-9 w-9 object-contain" />
       </motion.span>
       <span className="relative mt-4 flex items-center gap-2 text-[15px] font-semibold text-bone">
         {skill.name}

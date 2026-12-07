@@ -20,7 +20,7 @@ export default function About() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10">
             <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_30%,#5a0b1b,#14060a_60%,#07070a)]" />
             <div className="absolute inset-0 opacity-50 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_28px)]" />
-            <img
+            <img decoding="async"
               src="/assets/portrait-720.webp"
               srcSet={profile.portrait.srcSet}
               sizes="(max-width: 1024px) 90vw, 40vw"
@@ -100,13 +100,13 @@ export default function About() {
             })),
           ].map((place) => (
               <article key={place.title} className="relative aspect-video w-[72vw] shrink-0 snap-start overflow-hidden rounded-xl bg-[#141414] ring-1 ring-white/10 sm:w-[280px]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={place.image}
                   alt=""
                   className={`h-full w-full ${place.image.endsWith('.svg') ? 'object-contain p-8' : 'object-cover brightness-[0.8] contrast-[1.08]'}`}
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/35 to-transparent" />
-                {place.logo && <img src={place.logo} alt="" className="absolute right-3 top-3 h-10 w-10 rounded-md bg-black/50 object-contain p-1" />}
+                {place.logo && <img loading="lazy" decoding="async" src={place.logo} alt="" className="absolute right-3 top-3 h-10 w-10 rounded-md bg-black/50 object-contain p-1" />}
                 <div className="absolute inset-x-0 bottom-0 p-4">
                   <p className="font-display text-2xl leading-none tracking-wide text-bone">{place.title}</p>
                   <p className="mt-1 line-clamp-2 text-[11px] text-mist">{place.meta}</p>

@@ -120,7 +120,8 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           <SeriesMark />
         </motion.div>
         <motion.h1 variants={item} className="font-display leading-[0.82] tracking-[0.02em] text-bone" style={{ fontSize: 'clamp(4rem, 12vw, 11rem)' }}>
-          <span className="shimmer-text">{profile.firstName}</span>
+          <span className="shimmer-text" aria-hidden="true">{profile.firstName}</span>
+          <span className="sr-only">{profile.fullName} — {profile.role}</span>
         </motion.h1>
         <motion.p variants={item} className="mt-1 font-sans text-sm font-bold tracking-[0.62em] text-crimson-2 sm:text-base">
           {profile.seriesTag}

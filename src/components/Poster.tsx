@@ -32,7 +32,7 @@ export function ProjectArt({ project, className = '' }: { project: Project; clas
   if (project.poster) {
     return (
       <div className={`absolute inset-0 overflow-hidden bg-[#141414] ${className}`}>
-        <img src={project.poster} alt="" className="h-full w-full object-cover brightness-[0.82] contrast-[1.06]" />
+        <img src={project.poster} alt={project.posterAlt} loading="lazy" decoding="async" className="h-full w-full object-cover brightness-[0.82] contrast-[1.06]" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/25 to-black/20" />
       </div>
     );

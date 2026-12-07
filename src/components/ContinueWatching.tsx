@@ -45,7 +45,7 @@ export default function ContinueWatching({ order }: { order: SectionId[] }) {
               >
                 <div className="relative h-full w-full overflow-hidden rounded-lg ring-1 ring-white/10 transition duration-500 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,61,90,0.6)]">
                   <motion.div className="absolute inset-0" animate={{ scale: hovered === i ? 1.12 : 1 }} transition={{ duration: 0.8, ease: EASE }}>
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={meta.image}
                       alt=""
                       className="absolute inset-0 h-full w-full object-cover brightness-[0.8] contrast-[1.08]"

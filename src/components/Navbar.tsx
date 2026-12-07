@@ -69,9 +69,9 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
             <SeriesMark />
           </button>
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Sections">
-            <NavLink label="Home" active={active === 'top'} onClick={() => go('top')} />
+            <NavLink id="top" label="Home" active={active === 'top'} onClick={() => go('top')} />
             {order.map((id) => (
-              <NavLink key={id} label={sectionMeta[id].nav} active={active === id} onClick={() => go(id)} />
+              <NavLink key={id} id={id} label={sectionMeta[id].nav} active={active === id} onClick={() => go(id)} />
             ))}
           </nav>
         </div>
@@ -174,11 +174,11 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
   );
 }
 
-function NavLink({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
+function NavLink({ id, label, active, onClick }: { id: string; label: string; active: boolean; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className={`relative text-[13px] font-medium transition ${active ? 'text-bone' : 'text-mist hover:text-bone'}`}>
+    <a href={`#${id}`} onClick={(event) => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); onClick(); } }} className={`relative text-[13px] font-medium transition ${active ? 'text-bone' : 'text-mist hover:text-bone'}`}>
       {label}
       {active && <motion.span layoutId="nav-underline" className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-crimson" />}
-    </button>
+    </a>
   );
 }
